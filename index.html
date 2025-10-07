@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satya project.!!</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Questrial&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+    .licorice-regular {
+      font-family: "Licorice", cursive;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body{
+      width: 100%;
+      height: 100%;
+      font-family: "Licorice";
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #d3d0bd;
+      color: #272525;
+    }
+    .preview{
+      position: absolute;
+      width: 250px;
+      height:250px;
+      overflow: hidden;
+      pointer-events: none;
+      transform-origin: center;
+      transform: scale(0);
+      z-index: 2;
+    }
+    .preview-img{
+      width: 100%;
+      height: 100%;
+      background:url(image\ \(1\).png);
+      background-size: cover;
+      background-position: 0 0;
+      pointer-events: none;
+    }
+    p{
+      font-size: 14px;
+      text-transform: uppercase;
+      line-height: 100%;
+    }
+    #header p{
+      opacity: 0.5;
+    }
+    .h1{
+      align-items: center;
+    }
+
+    .container{
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .projects{
+      width: 70%;
+      display: flex;
+      flex-direction: column;
+    }
+    .project{
+      width: 100%;
+      padding:2.5em 1em;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(0,0,0,0.125);
+      cursor: pointer;
+    }
+    .project > div {
+      flex: 3;
+    }
+    .project div:last-child{
+      flex: 1;
+    }
+    @media(max-width: 900px){
+      .location,
+      .service {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="h1">
+  <h2>When you hover over my projects it will appear</h2>
+  </div>
+  <div class="preview">
+    <div class="preview-img">
+    </div>
+  </div>
+  <div class="container">
+    <div class="projects">
+      <div class="project" id="header">
+        <div class="client">
+          <p>Projects</p>
+        </div>
+        <div class="location">
+          <p>Using</p>
+        </div>
+        <div class="service">
+          <p>Category</p>
+        </div>
+        <div class="year">
+          <p>year</p>
+        </div>
+      </div>
+       <div class="project" id="p1">
+        <div class="client">
+          <p>Interactive website</p>
+        </div>
+        <div class="location">
+          <p>HTML,CSS,GSAP</p>
+        </div>
+        <div class="service">
+          <p>Projects Portfolio</p>
+        </div>
+        <div class="year">
+          <p>2024</p>
+        </div>
+      </div>
+       <div class="project" id="p2">
+        <div class="client">
+          <p>Portfolio</p>
+        </div>
+        <div class="location">
+          <p>HTML,Tailwind CSS</p>
+        </div>
+        <div class="service">
+          <p>About ME</p>
+        </div>
+        <div class="year">
+          <p>2024</p>
+        </div>
+      </div>
+       <div class="project" id="p3">
+        <div class="client">
+          <p>Reactive WebApp</p>
+        </div>
+        <div class="location">
+          <p>JS,HTML,CSS</p>
+        </div>
+        <div class="service">
+          <p>Creative dev</p>
+        </div>
+        <div class="year">
+          <p>2018</p>
+        </div>
+      </div>
+       
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const projects = document.querySelector(".projects");
+    const preview = document.querySelector(".preview");
+    const previewImg = document.querySelector(".preview-img");
+
+    let isInside = false;
+
+    const bgPosition = {
+      p1: "0 0",
+      p2: "0 25%",
+      p3: "0 50%",
+      p4: "0 75%",
+      p5: "0 100%",
+    };
+
+    const moveStuff = (e) => {
+      const mouseInside = isMouseInsideContainer(e);
+      isInside = mouseInside;
+      if(isInside) {
+        gsap.to(preview, 1, {
+          scale: 1,
+        });
+      }else{
+        gsap.to(preview, 0.3, {
+          scale: 0,
+        });
+      }
+    };
+
+    const moveProject = (e) => {
+      const previewRect = preview.getBoundingClientRect();
+      const offsetX = previewRect.width / 2;
+      const offsetY = previewRect.height / 2;
+
+      preview.style.left = (e.pageX - offsetX) + "2px";
+      preview.style.top = (e.pageY - offsetY) + "2px";
+    };
+
+    const mouseProjectImg = (project) => {
+      const projectId = project.id;
+      gsap.to(previewImg, 1, {
+        backgroundPosition: bgPosition[projectId] || "0 10",
+      });
+    };
+
+    const isMouseInsideContainer = (e) => {
+      const containerRect = projects.getBoundingClientRect();
+      return (
+        e.pageX >= containerRect.left && 
+        e.pageX <= containerRect.right &&
+        e.pageY >= containerRect.top &&
+        e.pageY <= containerRect.bottom
+      );
+    };
+
+    window.addEventListener("mousemove", moveStuff);
+    Array.from(projects.children).forEach((project) => {
+      project.addEventListener("mousemove", moveProject);
+      project.addEventListener("mousemove", mouseProjectImg.bind(null, project));
+    });
+  </script>
+  
+</body>
+</html>
